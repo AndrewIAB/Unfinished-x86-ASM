@@ -1,0 +1,3 @@
+0x00007E00 : 0x0007FFFF | Conventional memory / program code+data
+0x00100000 : 0x0010FBFF | Color Buffer
+0x0010FA00 : 0x0013E7FF | Depth Buffer

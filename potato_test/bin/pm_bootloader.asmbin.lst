@@ -1,0 +1,780 @@
+     1                                  [BITS 32]
+     2                                  [ORG 0x7e00]
+     3                                  
+     4                                  %define DATA_SEG 8
+     5                                  %define CODE_SEG 16
+     6                                  
+     7                                  PM_BOOTLOADER_START:
+     8                                  
+     9                                  ; Padded to fill 0x7e00-0x7fff
+    10                                  %include "idt_jmp.asm"
+     1                              <1> [BITS 32]
+     2                              <1> 
+     3                              <1> IDT_JMP_START:
+     4                              <1> 
+     5                              <1> IDT00_JMP:
+     6 00000000 50                  <1> push EAX
+     7 00000001 B800000000          <1> mov EAX, 0x0
+     8 00000006 E982050000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+     9                              <1> IDT01_JMP:
+    10 0000000B 50                  <1> push EAX
+    11 0000000C B801000000          <1> mov EAX, 0x1
+    12 00000011 E977050000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    13                              <1> IDT02_JMP:
+    14 00000016 50                  <1> push EAX
+    15 00000017 B802000000          <1> mov EAX, 0x2
+    16 0000001C E96C050000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    17                              <1> IDT03_JMP:
+    18 00000021 50                  <1> push EAX
+    19 00000022 B803000000          <1> mov EAX, 0x3
+    20 00000027 E961050000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    21                              <1> IDT04_JMP:
+    22 0000002C 50                  <1> push EAX
+    23 0000002D B804000000          <1> mov EAX, 0x4
+    24 00000032 E956050000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    25                              <1> IDT05_JMP:
+    26 00000037 50                  <1> push EAX
+    27 00000038 B805000000          <1> mov EAX, 0x5
+    28 0000003D E94B050000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    29                              <1> IDT06_JMP:
+    30 00000042 50                  <1> push EAX
+    31 00000043 B806000000          <1> mov EAX, 0x6
+    32 00000048 E940050000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    33                              <1> IDT07_JMP:
+    34 0000004D 50                  <1> push EAX
+    35 0000004E B807000000          <1> mov EAX, 0x7
+    36 00000053 E935050000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    37                              <1> IDT08_JMP:
+    38 00000058 50                  <1> push EAX
+    39 00000059 B808000000          <1> mov EAX, 0x8
+    40 0000005E E92A050000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    41                              <1> IDT09_JMP:
+    42 00000063 50                  <1> push EAX
+    43 00000064 B809000000          <1> mov EAX, 0x9
+    44 00000069 E91F050000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    45                              <1> IDT0a_JMP:
+    46 0000006E 50                  <1> push EAX
+    47 0000006F B80A000000          <1> mov EAX, 0xa
+    48 00000074 E914050000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    49                              <1> IDT0b_JMP:
+    50 00000079 50                  <1> push EAX
+    51 0000007A B80B000000          <1> mov EAX, 0xb
+    52 0000007F E909050000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    53                              <1> IDT0c_JMP:
+    54 00000084 50                  <1> push EAX
+    55 00000085 B80C000000          <1> mov EAX, 0xc
+    56 0000008A E9FE040000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    57                              <1> IDT0d_JMP:
+    58 0000008F 50                  <1> push EAX
+    59 00000090 B80D000000          <1> mov EAX, 0xd
+    60 00000095 E9F3040000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    61                              <1> IDT0e_JMP:
+    62 0000009A 50                  <1> push EAX
+    63 0000009B B80E000000          <1> mov EAX, 0xe
+    64 000000A0 E9E8040000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    65                              <1> IDT10_JMP:
+    66 000000A5 50                  <1> push EAX
+    67 000000A6 B810000000          <1> mov EAX, 0x10
+    68 000000AB E9DD040000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    69                              <1> IDT11_JMP:
+    70 000000B0 50                  <1> push EAX
+    71 000000B1 B811000000          <1> mov EAX, 0x11
+    72 000000B6 E9D2040000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    73                              <1> IDT12_JMP:
+    74 000000BB 50                  <1> push EAX
+    75 000000BC B812000000          <1> mov EAX, 0x12
+    76 000000C1 E9C7040000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    77                              <1> IDT13_JMP:
+    78 000000C6 50                  <1> push EAX
+    79 000000C7 B813000000          <1> mov EAX, 0x13
+    80 000000CC E9BC040000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    81                              <1> IDT14_JMP:
+    82 000000D1 50                  <1> push EAX
+    83 000000D2 B814000000          <1> mov EAX, 0x14
+    84 000000D7 E9B1040000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    85                              <1> IDT15_JMP:
+    86 000000DC 50                  <1> push EAX
+    87 000000DD B815000000          <1> mov EAX, 0x15
+    88 000000E2 E9A6040000          <1> jmp EXCEP_PANIC_NOERR_HANDLER
+    89                              <1> IDT0f_JMP:
+    90                              <1> IDT16_JMP:
+    91                              <1> IDT17_JMP:
+    92                              <1> IDT18_JMP:
+    93                              <1> IDT19_JMP:
+    94                              <1> IDT1a_JMP:
+    95                              <1> IDT1b_JMP:
+    96                              <1> IDT1c_JMP:
+    97                              <1> IDT1d_JMP:
+    98                              <1> IDT1e_JMP:
+    99                              <1> IDT1f_JMP:
+   100 000000E7 E9BC040000          <1> jmp EXCEP_RESERVED
+   101                              <1> 
+   102 000000EC 00<rep 114h>        <1> TIMES 512 - ($-IDT_JMP_START) DB 0
+    11                                  
+    12                                  ; Starts at address 0x8000
+    13                                  %include "boot_data.asm"
+     1                              <1> ; [32] Offset
+     2                              <1> ; [16] Segment Selector
+     3                              <1> ; [4]  Gate Type
+     4                              <1> ; [2]  DPL
+     5                              <1> %macro _IDTR 4
+     6                              <1> 	DW %1                                            ; Offset 0-15
+     7                              <1> 	DW %2                                            ; Segment Selector
+     8                              <1> 	DB 0                                             ; Reserved
+     9                              <1> 	DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7) ; Gate type + 0 + DPL + 1
+    10                              <1> 	DW 0                                             ; Offset 16-31 (set to zero since jump handlers are placed in 16-bit address space)
+    11                              <1> %endmacro
+    12                              <1> 
+    13                              <1> %define _INTH_SIZE (INT1_JMP - INT0_JMP)
+    14                              <1> %define _IDTGATE_TASK 0x5
+    15                              <1> %define _IDTGATE_INTR16 0x6
+    16                              <1> %define _IDTGATE_TRAP16 0x7
+    17                              <1> %define _IDTGATE_INTR32 0xe
+    18                              <1> %define _IDTGATE_TRAP32 0xf
+    19                              <1> 
+    20                              <1> GDT:
+    21                              <1> ; NULL
+    22 00000200 00000000            <1> DD 0
+    23 00000204 00000000            <1> DD 0
+    24                              <1> ; KERNAL DATA
+    25 00000208 FFFF                <1> DW 0xffff ; Limit 0-15
+    26 0000020A 0000                <1> DW 0x0000 ; Base 0-15
+    27 0000020C 00                  <1> DB 0x0000 ; Base 16-23
+    28 0000020D 92                  <1> DB 0b10010010 ; Access byte
+    29 0000020E CF                  <1> DB 0b11001111 ; Limit 16-19 + Flags 0-3
+    30 0000020F 00                  <1> DB 0x00 ; Base 24-31
+    31                              <1> ; KERNAL CODE
+    32 00000210 FFFF                <1> DW 0xffff
+    33 00000212 0000                <1> DW 0x0000
+    34 00000214 00                  <1> DB 0x0000
+    35 00000215 9A                  <1> DB 0b10011010
+    36 00000216 CF                  <1> DB 0b11001111
+    37 00000217 00                  <1> DB 0x00
+    38                              <1> 
+    39                              <1> GDT_DESCRIPTOR:
+    40 00000218 1700                <1> DW GDT_DESCRIPTOR-GDT-1 ; Size minus 1
+    41 0000021A [00020000]          <1> DD GDT
+    42                              <1> 
+    43                              <1> IDT:
+    44                              <1> _IDTR IDT00_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 0000021E [0000]              <2>  DW %1
+     7 00000220 1000                <2>  DW %2
+     8 00000222 00                  <2>  DB 0
+     9 00000223 EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 00000224 0000                <2>  DW 0
+    45                              <1> _IDTR IDT01_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 00000226 [0B00]              <2>  DW %1
+     7 00000228 1000                <2>  DW %2
+     8 0000022A 00                  <2>  DB 0
+     9 0000022B EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 0000022C 0000                <2>  DW 0
+    46                              <1> _IDTR IDT02_JMP, CODE_SEG, _IDTGATE_INTR32, 3
+     6 0000022E [1600]              <2>  DW %1
+     7 00000230 1000                <2>  DW %2
+     8 00000232 00                  <2>  DB 0
+     9 00000233 EE                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 00000234 0000                <2>  DW 0
+    47                              <1> _IDTR IDT03_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 00000236 [2100]              <2>  DW %1
+     7 00000238 1000                <2>  DW %2
+     8 0000023A 00                  <2>  DB 0
+     9 0000023B EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 0000023C 0000                <2>  DW 0
+    48                              <1> _IDTR IDT04_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 0000023E [2C00]              <2>  DW %1
+     7 00000240 1000                <2>  DW %2
+     8 00000242 00                  <2>  DB 0
+     9 00000243 EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 00000244 0000                <2>  DW 0
+    49                              <1> _IDTR IDT05_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 00000246 [3700]              <2>  DW %1
+     7 00000248 1000                <2>  DW %2
+     8 0000024A 00                  <2>  DB 0
+     9 0000024B EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 0000024C 0000                <2>  DW 0
+    50                              <1> _IDTR IDT06_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 0000024E [4200]              <2>  DW %1
+     7 00000250 1000                <2>  DW %2
+     8 00000252 00                  <2>  DB 0
+     9 00000253 EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 00000254 0000                <2>  DW 0
+    51                              <1> _IDTR IDT07_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 00000256 [4D00]              <2>  DW %1
+     7 00000258 1000                <2>  DW %2
+     8 0000025A 00                  <2>  DB 0
+     9 0000025B EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 0000025C 0000                <2>  DW 0
+    52                              <1> _IDTR IDT08_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 0000025E [5800]              <2>  DW %1
+     7 00000260 1000                <2>  DW %2
+     8 00000262 00                  <2>  DB 0
+     9 00000263 EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 00000264 0000                <2>  DW 0
+    53                              <1> _IDTR IDT09_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 00000266 [6300]              <2>  DW %1
+     7 00000268 1000                <2>  DW %2
+     8 0000026A 00                  <2>  DB 0
+     9 0000026B EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 0000026C 0000                <2>  DW 0
+    54                              <1> _IDTR IDT0a_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 0000026E [6E00]              <2>  DW %1
+     7 00000270 1000                <2>  DW %2
+     8 00000272 00                  <2>  DB 0
+     9 00000273 EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 00000274 0000                <2>  DW 0
+    55                              <1> _IDTR IDT0b_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 00000276 [7900]              <2>  DW %1
+     7 00000278 1000                <2>  DW %2
+     8 0000027A 00                  <2>  DB 0
+     9 0000027B EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 0000027C 0000                <2>  DW 0
+    56                              <1> _IDTR IDT0c_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 0000027E [8400]              <2>  DW %1
+     7 00000280 1000                <2>  DW %2
+     8 00000282 00                  <2>  DB 0
+     9 00000283 EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 00000284 0000                <2>  DW 0
+    57                              <1> _IDTR IDT0d_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 00000286 [8F00]              <2>  DW %1
+     7 00000288 1000                <2>  DW %2
+     8 0000028A 00                  <2>  DB 0
+     9 0000028B EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 0000028C 0000                <2>  DW 0
+    58                              <1> _IDTR IDT0e_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 0000028E [9A00]              <2>  DW %1
+     7 00000290 1000                <2>  DW %2
+     8 00000292 00                  <2>  DB 0
+     9 00000293 EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 00000294 0000                <2>  DW 0
+    59                              <1> _IDTR IDT0f_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 00000296 [E700]              <2>  DW %1
+     7 00000298 1000                <2>  DW %2
+     8 0000029A 00                  <2>  DB 0
+     9 0000029B EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 0000029C 0000                <2>  DW 0
+    60                              <1> _IDTR IDT10_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 0000029E [A500]              <2>  DW %1
+     7 000002A0 1000                <2>  DW %2
+     8 000002A2 00                  <2>  DB 0
+     9 000002A3 EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 000002A4 0000                <2>  DW 0
+    61                              <1> _IDTR IDT11_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 000002A6 [B000]              <2>  DW %1
+     7 000002A8 1000                <2>  DW %2
+     8 000002AA 00                  <2>  DB 0
+     9 000002AB EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 000002AC 0000                <2>  DW 0
+    62                              <1> _IDTR IDT12_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 000002AE [BB00]              <2>  DW %1
+     7 000002B0 1000                <2>  DW %2
+     8 000002B2 00                  <2>  DB 0
+     9 000002B3 EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 000002B4 0000                <2>  DW 0
+    63                              <1> _IDTR IDT13_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 000002B6 [C600]              <2>  DW %1
+     7 000002B8 1000                <2>  DW %2
+     8 000002BA 00                  <2>  DB 0
+     9 000002BB EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 000002BC 0000                <2>  DW 0
+    64                              <1> _IDTR IDT14_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 000002BE [D100]              <2>  DW %1
+     7 000002C0 1000                <2>  DW %2
+     8 000002C2 00                  <2>  DB 0
+     9 000002C3 EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 000002C4 0000                <2>  DW 0
+    65                              <1> _IDTR IDT15_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 000002C6 [DC00]              <2>  DW %1
+     7 000002C8 1000                <2>  DW %2
+     8 000002CA 00                  <2>  DB 0
+     9 000002CB EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 000002CC 0000                <2>  DW 0
+    66                              <1> _IDTR IDT16_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 000002CE [E700]              <2>  DW %1
+     7 000002D0 1000                <2>  DW %2
+     8 000002D2 00                  <2>  DB 0
+     9 000002D3 EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 000002D4 0000                <2>  DW 0
+    67                              <1> _IDTR IDT17_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 000002D6 [E700]              <2>  DW %1
+     7 000002D8 1000                <2>  DW %2
+     8 000002DA 00                  <2>  DB 0
+     9 000002DB EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 000002DC 0000                <2>  DW 0
+    68                              <1> _IDTR IDT18_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 000002DE [E700]              <2>  DW %1
+     7 000002E0 1000                <2>  DW %2
+     8 000002E2 00                  <2>  DB 0
+     9 000002E3 EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 000002E4 0000                <2>  DW 0
+    69                              <1> _IDTR IDT19_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 000002E6 [E700]              <2>  DW %1
+     7 000002E8 1000                <2>  DW %2
+     8 000002EA 00                  <2>  DB 0
+     9 000002EB EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 000002EC 0000                <2>  DW 0
+    70                              <1> _IDTR IDT1a_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 000002EE [E700]              <2>  DW %1
+     7 000002F0 1000                <2>  DW %2
+     8 000002F2 00                  <2>  DB 0
+     9 000002F3 EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 000002F4 0000                <2>  DW 0
+    71                              <1> _IDTR IDT1b_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 000002F6 [E700]              <2>  DW %1
+     7 000002F8 1000                <2>  DW %2
+     8 000002FA 00                  <2>  DB 0
+     9 000002FB EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 000002FC 0000                <2>  DW 0
+    72                              <1> _IDTR IDT1c_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 000002FE [E700]              <2>  DW %1
+     7 00000300 1000                <2>  DW %2
+     8 00000302 00                  <2>  DB 0
+     9 00000303 EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 00000304 0000                <2>  DW 0
+    73                              <1> _IDTR IDT1d_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 00000306 [E700]              <2>  DW %1
+     7 00000308 1000                <2>  DW %2
+     8 0000030A 00                  <2>  DB 0
+     9 0000030B EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 0000030C 0000                <2>  DW 0
+    74                              <1> _IDTR IDT1e_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 0000030E [E700]              <2>  DW %1
+     7 00000310 1000                <2>  DW %2
+     8 00000312 00                  <2>  DB 0
+     9 00000313 EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 00000314 0000                <2>  DW 0
+    75                              <1> _IDTR IDT1f_JMP, CODE_SEG, _IDTGATE_TRAP32, 3
+     6 00000316 [E700]              <2>  DW %1
+     7 00000318 1000                <2>  DW %2
+     8 0000031A 00                  <2>  DB 0
+     9 0000031B EF                  <2>  DB (%3 & 0b1111) | ((%4 & 0b11) << 5) | (1 << 7)
+    10 0000031C 0000                <2>  DW 0
+    76                              <1> 
+    77                              <1> IDT_DESCRIPTOR:
+    78 0000031E FF00                <1> DW IDT_DESCRIPTOR-IDT-1 ; Size minus 1
+    79 00000320 [1E020000]          <1> DD IDT
+    80                              <1> 
+    81                              <1> POTAT_STRS:
+    82 00000324 [3403]              <1> dw .POT_1
+    83 00000326 [9B03]              <1> dw .POT_2
+    84 00000328 [C003]              <1> dw .POT_3
+    85 0000032A [E503]              <1> dw .POT_4
+    86 0000032C [2304]              <1> dw .POT_5
+    87 0000032E [BA04]              <1> dw .POT_6
+    88 00000330 [EC04]              <1> dw .POT_7
+    89 00000332 [3705]              <1> dw .POT_8
+    90                              <1> .POT_1:
+    91 00000334 5468697320706F7461- <1> db "This potato only generates 1.1 volts of electricity. I literally do not have the energy to lie to you.", 0
+    91 0000033D 746F206F6E6C792067- <1>
+    91 00000346 656E65726174657320- <1>
+    91 0000034F 312E3120766F6C7473- <1>
+    91 00000358 206F6620656C656374- <1>
+    91 00000361 7269636974792E2049- <1>
+    91 0000036A 206C69746572616C6C- <1>
+    91 00000373 7920646F206E6F7420- <1>
+    91 0000037C 686176652074686520- <1>
+    91 00000385 656E6572677920746F- <1>
+    91 0000038E 206C696520746F2079- <1>
+    91 00000397 6F752E00            <1>
+    92                              <1> .POT_2:
+    93 0000039B 49207468696E6B2049- <1> db "I think I hear the bird! Pick me up!", 0
+    93 000003A4 206865617220746865- <1>
+    93 000003AD 206269726421205069- <1>
+    93 000003B6 636B206D6520757021- <1>
+    93 000003BF 00                  <1>
+    94                              <1> .POT_3:
+    95 000003C0 44696420616E797468- <1> db "Did anything happen while I was out?", 0
+    95 000003C9 696E67206861707065- <1>
+    95 000003D2 6E207768696C652049- <1>
+    95 000003DB 20776173206F75743F- <1>
+    95 000003E4 00                  <1>
+    96                              <1> .POT_4:
+    97 000003E5 4361726F6C696E652E- <1> db "Caroline... Caroline... Caroline... Why do I know this woman?", 0
+    97 000003EE 2E2E204361726F6C69- <1>
+    97 000003F7 6E652E2E2E20436172- <1>
+    97 00000400 6F6C696E652E2E2E20- <1>
+    97 00000409 57687920646F204920- <1>
+    97 00000412 6B6E6F772074686973- <1>
+    97 0000041B 20776F6D616E3F00    <1>
+    98                              <1> .POT_5:
+    99 00000423 4865792C206A757374- <1> db "Hey, just in case this pit isn't actually bottomless, do you think maybe you could unstrap one of those long fall boots of yours and shove me into it?", 0
+    99 0000042C 20696E206361736520- <1>
+    99 00000435 746869732070697420- <1>
+    99 0000043E 69736E277420616374- <1>
+    99 00000447 75616C6C7920626F74- <1>
+    99 00000450 746F6D6C6573732C20- <1>
+    99 00000459 646F20796F75207468- <1>
+    99 00000462 696E6B206D61796265- <1>
+    99 0000046B 20796F7520636F756C- <1>
+    99 00000474 6420756E7374726170- <1>
+    99 0000047D 206F6E65206F662074- <1>
+    99 00000486 686F7365206C6F6E67- <1>
+    99 0000048F 2066616C6C20626F6F- <1>
+    99 00000498 7473206F6620796F75- <1>
+    99 000004A1 727320616E64207368- <1>
+    99 000004AA 6F7665206D6520696E- <1>
+    99 000004B3 746F2069743F00      <1>
+   100                              <1> .POT_6:
+   101 000004BA 536F2C20686F772061- <1> db "So, how are you holding up? BECAUSE I'M A POTATO!", 0
+   101 000004C3 726520796F7520686F- <1>
+   101 000004CC 6C64696E672075703F- <1>
+   101 000004D5 204245434155534520- <1>
+   101 000004DE 49274D204120504F54- <1>
+   101 000004E7 41544F2100          <1>
+   102                              <1> .POT_7:
+   103 000004EC 596F75206C696B6520- <1> db "You like revenge, right? Everybody likes revenge. Well, let's go get some.", 0
+   103 000004F5 726576656E67652C20- <1>
+   103 000004FE 72696768743F204576- <1>
+   103 00000507 657279626F6479206C- <1>
+   103 00000510 696B65732072657665- <1>
+   103 00000519 6E67652E2057656C6C- <1>
+   103 00000522 2C206C657427732067- <1>
+   103 0000052B 6F2067657420736F6D- <1>
+   103 00000534 652E00              <1>
+   104                              <1> .POT_8:
+   105 00000537 4C6574277320676574- <1> db "Let's get mad! If we're going to explode, let's at least explode with some dignity.", 0
+   105 00000540 206D61642120496620- <1>
+   105 00000549 776527726520676F69- <1>
+   105 00000552 6E6720746F20657870- <1>
+   105 0000055B 6C6F64652C206C6574- <1>
+   105 00000564 2773206174206C6561- <1>
+   105 0000056D 7374206578706C6F64- <1>
+   105 00000576 65207769746820736F- <1>
+   105 0000057F 6D65206469676E6974- <1>
+   105 00000588 792E00              <1>
+   106                              <1> POTAT_STRS_PTR:
+   107 0000058B 0000                <1> dw 0
+    14                                  
+    15                                  %include "interrupt_calls.asm"
+     1                              <1> [BITS 32]
+     2                              <1> 
+     3                              <1> EXCEP_PANIC_NOERR_HANDLER:
+     4 0000058D 89C6                <1> mov ESI, EAX
+     5 0000058F 58                  <1> pop EAX
+     6 00000590 C1E602              <1> shl ESI, 2
+     7 00000593 81C6[A9050000]      <1> add ESI, EXCEP_STRINGS
+     8 00000599 8B36                <1> mov ESI, [ESI]
+     9                              <1> 
+    10 0000059B 66BBE803            <1> mov BX, 12*80 + 40
+    11                              <1> 
+    12 0000059F E892020000          <1> call PM_PRINT_STRING
+    13 000005A4 EBFE                <1> jmp $
+    14                              <1> 
+    15                              <1> EXCEP_PANIC_ERR_HANDLER:
+    16 000005A6 EBFE                <1> jmp $
+    17                              <1> 
+    18                              <1> EXCEP_RESERVED:
+    19 000005A8 CF                  <1> iret
+    20                              <1> 
+    21                              <1> EXCEP_STRINGS:
+    22 000005A9 [29060000]          <1> DD .S0
+    23 000005AD [36060000]          <1> DD .S1
+    24 000005B1 [46060000]          <1> DD .S2
+    25 000005B5 [54060000]          <1> DD .S3
+    26 000005B9 [5F060000]          <1> DD .S4
+    27 000005BD [68060000]          <1> DD .S5
+    28 000005C1 [7D060000]          <1> DD .S6
+    29 000005C5 [8C060000]          <1> DD .S7
+    30 000005C9 [B7060000]          <1> DD .S8
+    31 000005CD [C4060000]          <1> DD .S9
+    32 000005D1 [E0060000]          <1> DD .S10
+    33 000005D5 [EC060000]          <1> DD .S11
+    34 000005D9 [00070000]          <1> DD .S12
+    35 000005DD [14070000]          <1> DD .S13
+    36 000005E1 [27070000]          <1> DD .S14
+    37 000005E5 00000000            <1> DD 0
+    38 000005E9 [32070000]          <1> DD .S16
+    39 000005ED [5C070000]          <1> DD .S17
+    40 000005F1 [6C070000]          <1> DD .S18
+    41 000005F5 [7A070000]          <1> DD .S19
+    42 000005F9 [98070000]          <1> DD .S20
+    43 000005FD [B1070000]          <1> DD .S21
+    44 00000601 00000000            <1> DD 0
+    45 00000605 00000000            <1> DD 0
+    46 00000609 00000000            <1> DD 0
+    47 0000060D 00000000            <1> DD 0
+    48 00000611 00000000            <1> DD 0
+    49 00000615 00000000            <1> DD 0
+    50 00000619 00000000            <1> DD 0
+    51 0000061D 00000000            <1> DD 0
+    52 00000621 00000000            <1> DD 0
+    53 00000625 00000000            <1> DD 0
+    54                              <1> 
+    55                              <1> .S0:
+    56 00000629 446976696465204572- <1> db "Divide Error", 0
+    56 00000632 726F7200            <1>
+    57                              <1> .S1:
+    58 00000636 446562756720457863- <1> db "Debug Exception", 0
+    58 0000063F 657074696F6E00      <1>
+    59                              <1> .S2:
+    60 00000646 4E4D4920496E746572- <1> db "NMI Interrupt", 0
+    60 0000064F 7275707400          <1>
+    61                              <1> .S3:
+    62 00000654 427265616B706F696E- <1> db "Breakpoint", 0
+    62 0000065D 7400                <1>
+    63                              <1> .S4:
+    64 0000065F 4F766572666C6F7700  <1> db "Overflow", 0
+    65                              <1> .S5:
+    66 00000668 424F554E442052616E- <1> db "BOUND Range Exceeded", 0
+    66 00000671 676520457863656564- <1>
+    66 0000067A 656400              <1>
+    67                              <1> .S6:
+    68 0000067D 496E76616C6964204F- <1> db "Invalid Opcode", 0
+    68 00000686 70636F646500        <1>
+    69                              <1> .S7:
+    70 0000068C 446576696365204E6F- <1> db "Device Not Available (No Math Coprocessor)", 0
+    70 00000695 7420417661696C6162- <1>
+    70 0000069E 6C6520284E6F204D61- <1>
+    70 000006A7 746820436F70726F63- <1>
+    70 000006B0 6573736F722900      <1>
+    71                              <1> .S8:
+    72 000006B7 446F75626C65204661- <1> db "Double Fault", 0
+    72 000006C0 756C7400            <1>
+    73                              <1> .S9:
+    74 000006C4 436F70726F63657373- <1> db "Coprocessor Segment Overrun", 0
+    74 000006CD 6F72205365676D656E- <1>
+    74 000006D6 74204F76657272756E- <1>
+    74 000006DF 00                  <1>
+    75                              <1> .S10:
+    76 000006E0 496E76616C69642054- <1> db "Invalid TSS", 0
+    76 000006E9 535300              <1>
+    77                              <1> .S11:
+    78 000006EC 5365676D656E74204E- <1> db "Segment Not Present", 0
+    78 000006F5 6F742050726573656E- <1>
+    78 000006FE 7400                <1>
+    79                              <1> .S12:
+    80 00000700 537461636B2D536567- <1> db "Stack-Segment Fault", 0
+    80 00000709 6D656E74204661756C- <1>
+    80 00000712 7400                <1>
+    81                              <1> .S13:
+    82 00000714 47656E6572616C2050- <1> db "General Protection", 0
+    82 0000071D 726F74656374696F6E- <1>
+    82 00000726 00                  <1>
+    83                              <1> .S14:
+    84 00000727 50616765204661756C- <1> db "Page Fault", 0
+    84 00000730 7400                <1>
+    85                              <1> .S16:
+    86 00000732 783837204650552046- <1> db "x87 FPU Floating-Point Error (Math Fault)", 0
+    86 0000073B 6C6F6174696E672D50- <1>
+    86 00000744 6F696E74204572726F- <1>
+    86 0000074D 7220284D6174682046- <1>
+    86 00000756 61756C742900        <1>
+    87                              <1> .S17:
+    88 0000075C 416C69676E6D656E74- <1> db "Alignment Check", 0
+    88 00000765 20436865636B00      <1>
+    89                              <1> .S18:
+    90 0000076C 4D616368696E652043- <1> db "Machine Check", 0
+    90 00000775 6865636B00          <1>
+    91                              <1> .S19:
+    92 0000077A 53494D4420466C6F61- <1> db "SIMD Floating-Point Exception", 0
+    92 00000783 74696E672D506F696E- <1>
+    92 0000078C 742045786365707469- <1>
+    92 00000795 6F6E00              <1>
+    93                              <1> .S20:
+    94 00000798 5669727475616C697A- <1> db "Virtualization Exception", 0
+    94 000007A1 6174696F6E20457863- <1>
+    94 000007AA 657074696F6E00      <1>
+    95                              <1> .S21:
+    96 000007B1 436F6E74726F6C2050- <1> db "Control Protection Exception", 0
+    96 000007BA 726F74656374696F6E- <1>
+    96 000007C3 20457863657074696F- <1>
+    96 000007CC 6E00                <1>
+    16                                  
+    17                                  %include "boot_pm.asm"
+     1                              <1> ; Preparing boot in 32 bit mode
+     2                              <1> 
+     3                              <1> %define TTY_ADDR 0xb8000
+     4                              <1> %define KERNEL_START_ADDR 0x100000
+     5                              <1> 
+     6                              <1> [BITS 32]
+     7                              <1> 
+     8                              <1> START_32:
+     9                              <1> 
+    10 000007CE 66B80800            <1> mov AX, DATA_SEG
+    11 000007D2 8ED8                <1> mov DS, AX
+    12 000007D4 8ED0                <1> mov SS, AX
+    13 000007D6 8EC0                <1> mov ES, AX
+    14 000007D8 8EE0                <1> mov FS, AX
+    15 000007DA 8EE8                <1> mov GS, AX
+    16                              <1> 
+    17 000007DC 66B8000F            <1> mov AX, 0x0f00
+    18 000007E0 66B9D007            <1> mov CX, 80*25
+    19 000007E4 BF00800B00          <1> mov EDI, TTY_ADDR
+    20 000007E9 F366AB              <1> rep stosw
+    21                              <1> 
+    22 000007EC 0F011D[1E030000]    <1> lidt [IDT_DESCRIPTOR]
+    23                              <1> 
+    24 000007F3 E868000000          <1> call INTDRIVER_PIC_INIT
+    25                              <1> 
+    26 000007F8 CD00                <1> int 0
+    27                              <1> 
+    28 000007FA BE00000000          <1> mov ESI, 0
+    29 000007FF BB00000000          <1> mov EBX, 0
+    30 00000804 668B35[8B050000]    <1> mov SI, [POTAT_STRS_PTR]
+    31 0000080B E826000000          <1> call PM_PRINT_STRING
+    32                              <1> 
+    33 00000810 EBFE                <1> jmp $
+    34                              <1> 
+    35                              <1> %include "pm_print.asm"
+     1                              <2> [BITS 32]
+     2                              <2> 
+     3                              <2> %define TTY_WIDTH 80
+     4                              <2> 
+     5                              <2> ; Move EBX to start of next line
+     6                              <2> PM_PRINT_NEWLINE:
+     7 00000812 9C                  <2> pushf
+     8 00000813 50                  <2> push EAX
+     9 00000814 52                  <2> push EDX
+    10                              <2> 
+    11 00000815 BA00000000          <2> mov EDX, 0
+    12 0000081A 89D8                <2> mov EAX, EBX
+    13 0000081C BBA0000000          <2> mov EBX, TTY_WIDTH * 2
+    14 00000821 F7F3                <2> div EBX
+    15 00000823 BA00000000          <2> mov EDX, 0
+    16 00000828 F7E3                <2> mul EBX
+    17                              <2> 
+    18 0000082A 89C3                <2> mov EBX, EAX
+    19 0000082C 81C3A0000000        <2> add EBX, TTY_WIDTH * 2
+    20                              <2> 
+    21 00000832 5A                  <2> pop EDX
+    22 00000833 58                  <2> pop EAX
+    23 00000834 9D                  <2> popf
+    24 00000835 C3                  <2> ret
+    25                              <2> 
+    26                              <2> 
+    27                              <2> ; Print string at ESI to cursor position EBX and return new cursor position to EBX
+    28                              <2> PM_PRINT_STRING:
+    29 00000836 50                  <2> push EAX
+    30 00000837 52                  <2> push EDX
+    31 00000838 56                  <2> push ESI
+    32 00000839 9C                  <2> pushf
+    33                              <2> 
+    34 0000083A B40F                <2> mov Ah, 0x0f
+    35                              <2> 
+    36                              <2> .LOOP:
+    37 0000083C 8A06                <2> mov Al, [ESI]
+    38                              <2> 
+    39 0000083E 3C00                <2> cmp Al, 0
+    40 00000840 7419                <2> je .END
+    41                              <2> 
+    42 00000842 3C0A                <2> cmp Al, 0x0a
+    43 00000844 740D                <2> je .NEWLINE
+    44                              <2> 
+    45 00000846 66898300800B00      <2> mov [EBX + TTY_ADDR], AX
+    46 0000084D 46                  <2> inc ESI
+    47 0000084E 83C302              <2> add EBX, 2
+    48 00000851 EBE9                <2> jmp .LOOP
+    49                              <2> 
+    50                              <2> .NEWLINE:
+    51 00000853 E8BAFFFFFF          <2> call PM_PRINT_NEWLINE
+    52 00000858 46                  <2> inc ESI
+    53 00000859 EBE1                <2> jmp .LOOP
+    54                              <2> 
+    55                              <2> .END:
+    56 0000085B 9D                  <2> popf
+    57 0000085C 5E                  <2> pop ESI
+    58 0000085D 5A                  <2> pop EDX
+    59 0000085E 58                  <2> pop EAX
+    60 0000085F C3                  <2> ret
+    18                                  %include "interrupt_driver.asm"
+     1                              <1> [BITS 32]
+     2                              <1> 
+     3                              <1> %define PIC1_COMMAND 0x20
+     4                              <1> %define PIC2_COMMAND 0xa0
+     5                              <1> %define PIC1_DATA    0x21
+     6                              <1> %define PIC2_DATA    0xa1
+     7                              <1> 
+     8                              <1> %define PIC1_OFFSET 0x20
+     9                              <1> %define PIC2_OFFSET 0x28
+    10                              <1> 
+    11                              <1> %define ICW1_ICW4       0x01 ; Indicates that ICW4 will be present
+    12                              <1> %define ICW1_SINGLE     0x02 ; Single (cascade) mode
+    13                              <1> %define ICW1_INTERVAL4  0x04 ; Call address interval 4 (8)
+    14                              <1> %define ICW1_LEVEL      0x08 ; Level triggered (edge) mode
+    15                              <1> %define ICW1_INIT       0x10 ; Initialization - required!
+    16                              <1> 
+    17                              <1> %define ICW4_8086       0x01 ; 8086/88 (MCS-80/85) mode
+    18                              <1> %define ICW4_AUTO       0x02 ; Auto (normal) EOI
+    19                              <1> %define ICW4_BUF_SLAVE  0x08 ; Buffered mode/slave
+    20                              <1> %define ICW4_BUF_MASTER 0x0C ; Buffered mode/master
+    21                              <1> %define ICW4_SFNM       0x10 ; Special fully nested (not)
+    22                              <1> 
+    23                              <1> %macro _IO_WAIT 0
+    24                              <1> 	mov Al, 0
+    25                              <1> 	out 0x80, Al
+    26                              <1> %endmacro
+    27                              <1> 
+    28                              <1> %macro _OUTB 2
+    29                              <1> 	mov Al, %2
+    30                              <1> 	out %1, Al
+    31                              <1> %endmacro
+    32                              <1> 
+    33                              <1> 
+    34                              <1> ; When IRQ comes from slave PIC (PIC2), send EOI to PIC2, PIC1. Otherwise, just send to PIC1
+    35                              <1> 
+    36                              <1> ; Remap IRQs to 0x20-0x2f (range after intel exception interrupts)
+    37                              <1> ; Taken from OSDev :3
+    38                              <1> INTDRIVER_PIC_INIT:
+    39 00000860 60                  <1> pusha
+    40 00000861 9C                  <1> pushf
+    41                              <1> 
+    42                              <1> _OUTB PIC1_COMMAND, ICW1_INIT | ICW1_ICW4 ; starts the initialization sequence (in cascade mode)
+    29 00000862 B011                <2>  mov Al, %2
+    30 00000864 E620                <2>  out %1, Al
+    43                              <1> _IO_WAIT
+    24 00000866 B000                <2>  mov Al, 0
+    25 00000868 E680                <2>  out 0x80, Al
+    44                              <1> _OUTB PIC2_COMMAND, ICW1_INIT | ICW1_ICW4
+    29 0000086A B011                <2>  mov Al, %2
+    30 0000086C E6A0                <2>  out %1, Al
+    45                              <1> _IO_WAIT
+    24 0000086E B000                <2>  mov Al, 0
+    25 00000870 E680                <2>  out 0x80, Al
+    46                              <1> _OUTB PIC1_DATA, PIC1_OFFSET              ; ICW2: Master PIC vector offset
+    29 00000872 B020                <2>  mov Al, %2
+    30 00000874 E621                <2>  out %1, Al
+    47                              <1> _IO_WAIT
+    24 00000876 B000                <2>  mov Al, 0
+    25 00000878 E680                <2>  out 0x80, Al
+    48                              <1> _OUTB PIC2_DATA, PIC2_OFFSET              ; ICW2: Slave PIC vector offset
+    29 0000087A B028                <2>  mov Al, %2
+    30 0000087C E6A1                <2>  out %1, Al
+    49                              <1> _IO_WAIT
+    24 0000087E B000                <2>  mov Al, 0
+    25 00000880 E680                <2>  out 0x80, Al
+    50                              <1> _OUTB PIC1_DATA, 4                        ; ICW3: tell Master PIC that there is a slave PIC at IRQ2 (0000 0100)
+    29 00000882 B004                <2>  mov Al, %2
+    30 00000884 E621                <2>  out %1, Al
+    51                              <1> _IO_WAIT
+    24 00000886 B000                <2>  mov Al, 0
+    25 00000888 E680                <2>  out 0x80, Al
+    52                              <1> _OUTB PIC2_DATA, 2                        ; ICW3: tell Slave PIC its cascade identity (0000 0010)
+    29 0000088A B002                <2>  mov Al, %2
+    30 0000088C E6A1                <2>  out %1, Al
+    53                              <1> _IO_WAIT
+    24 0000088E B000                <2>  mov Al, 0
+    25 00000890 E680                <2>  out 0x80, Al
+    54                              <1> 
+    55                              <1> _OUTB PIC1_DATA, ICW4_8086                ; ICW4: have the PICs use 8086 mode (and not 8080 mode)
+    29 00000892 B001                <2>  mov Al, %2
+    30 00000894 E621                <2>  out %1, Al
+    56                              <1> _IO_WAIT
+    24 00000896 B000                <2>  mov Al, 0
+    25 00000898 E680                <2>  out 0x80, Al
+    57                              <1> _OUTB PIC2_DATA, ICW4_8086
+    29 0000089A B001                <2>  mov Al, %2
+    30 0000089C E6A1                <2>  out %1, Al
+    58                              <1> _IO_WAIT
+    24 0000089E B000                <2>  mov Al, 0
+    25 000008A0 E680                <2>  out 0x80, Al
+    59                              <1> 
+    60                              <1> ; Unmask both PICs.
+    61                              <1> _OUTB PIC1_DATA, 0
+    29 000008A2 B000                <2>  mov Al, %2
+    30 000008A4 E621                <2>  out %1, Al
+    62                              <1> _OUTB PIC2_DATA, 0
+    29 000008A6 B000                <2>  mov Al, %2
+    30 000008A8 E6A1                <2>  out %1, Al
+    63                              <1> 
+    64 000008AA 9D                  <1> popf
+    65 000008AB 61                  <1> popa
+    66 000008AC C3                  <1> ret

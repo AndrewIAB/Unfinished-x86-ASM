@@ -1,0 +1,2 @@
+C:\Users\100058011\source\repos\run_lim\x64\Release\run_lim.exe compile.txt
+C:\Users\100058011\source\repos\run_lim\x64\Release\run_lim.exe run.txt

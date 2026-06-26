@@ -1,0 +1,5 @@
+C:\Users\100058011\source\repos\Project1\x64\Release\nasm\nasm.exe kernel/kernel.asm -o kernel.bin
+echo.
+C:\Users\100058011\source\repos\Project1\x64\Release\nasm\nasm.exe boot/bootloader.asm -o main.bin
+
+pause

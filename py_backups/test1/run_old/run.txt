@@ -1,0 +1,2 @@
+C:\Users\100058011\source\repos\Project1\x64\Release\qemu\qemu-system-x86_64.exe -drive file=main.bin,format=raw,index=0,media=disk -m 4G
+pause

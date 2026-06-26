@@ -1,0 +1,8 @@
+[BITS 32]
+
+%define ATA_PIO_IO_1 0x1f0
+%define ATA_PIO_CTRL_1 0x3f6
+%define ATA_PIO_IO_2 0x170
+%define ATA_PIO_CTRL_2 0x376
+
+D_ATA_PIO_INIT:
